@@ -1,0 +1,80 @@
+# -------------------------
+# Authentication
+# -------------------------
+--cookies C:\Users\Thong-ga\Downloads\cookies.txt
+
+# -------------------------
+# Browser impersonation
+# (reduces bot detection)
+# -------------------------
+--impersonate chrome
+
+
+# Force IPv4 (sometimes avoids rate limits)
+-4
+
+
+# -------------------------
+# Slow down requests
+# -------------------------
+--sleep-requests 5
+--sleep-interval 10
+--max-sleep-interval 30
+
+# Avoid burst downloading
+--concurrent-fragments 1
+
+# Limit bandwidth (simulate streaming)
+--limit-rate 700K
+
+
+# -------------------------
+# Stability
+# -------------------------
+# Resume downloads
+-c
+
+# Ignore minor errors
+-i
+
+# Retry network failures
+--retries 10
+--fragment-retries 10
+
+
+# -------------------------
+# Subtitles
+# -------------------------
+--write-subs
+--write-auto-subs
+--sub-lang en.*
+--convert-subs srt
+
+# Embed subtitles into video
+--embed-subs
+
+
+# -------------------------
+# Avoid duplicates
+# -------------------------
+--download-archive C:\Users\Thong-ga\Downloads\ytarchive.txt
+
+
+# -------------------------
+# File organization
+# -------------------------
+-o "C:\Users\Thong-ga\Documents\English\%(uploader)s\%(upload_date)s - %(title)s.%(ext)s"
+
+# -------------------------
+# Video quality
+# -------------------------
+-f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]"
+--merge-output-format mp4
+
+# JavaScript runtime for YouTube extraction
+--js-runtimes node:"C:\Program Files\nodejs\node.exe"
+
+--remote-components ejs:github
+
+--downloader aria2c
+--downloader-args aria2c:"-x 8 -k 1M"
